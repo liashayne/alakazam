@@ -176,7 +176,7 @@ body {
 }
 
 .intro-note {
-  text-align: center;
+  text-align: left;
   font-size: 0.98rem;
   font-weight: 700;
   color: var(--brown-mid);
@@ -613,7 +613,7 @@ body {
   border: 3px solid var(--brown-dark);
   border-radius: 20px;
   padding: 24px 20px 20px;
-  text-align: center;
+  text-align: left;
   box-shadow: 0 8px 0 var(--brown-dark);
 }
 
