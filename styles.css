@@ -465,7 +465,7 @@ body {
 /* Congratulations Screen */
 
 .congrats-card {
-  text-align: left;
+  text-align: center;
   padding: 28px 18px 24px;
   background: var(--paper-white);
 }
