@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Eco Explorer Scavenger Hunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Decorative Stickers -->
+    <div class="sticker sticker-leaf" aria-hidden="true">🌿</div>
+    <div class="sticker sticker-earth" aria-hidden="true">🌍</div>
+    <div class="sticker sticker-sprout" aria-hidden="true">🌱</div>
+
+    <!-- Header & Progress Bar (Shown on Hub, PIN, and Question Screens) -->
+    <header id="top-bar" class="top-bar">
+      <div class="brand-badge">
+        <span class="tape tape-top"></span>
+        <h1>Eco Explorer Hunt</h1>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-label">Boards Solved</span>
+          <span id="progress-count" class="progress-count">0 / 4</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEP 1: HOME / STATION HUB -->
+    <main id="screen-hub" class="screen active">
+      <p class="intro-note">Find each board, enter its 4-digit PIN, and solve all 4 questions to win a prize!</p>
+      <div id="station-list" class="station-list">
+        <!-- Station cards injected by app.js -->
+      </div>
+    </main>
+
+    <!-- STEP 2: PIN UNLOCK SCREEN -->
+    <section id="screen-pin" class="screen" aria-hidden="true">
+      <button id="btn-back-from-pin" class="btn-back" type="button">← Back to Boards</button>
+
+      <div class="scrapbook-card tilt-left">
+        <span class="tape tape-tl"></span>
+        <span class="tape tape-tr"></span>
+        <span class="card-tag">Board Locked 🔒</span>
+        <h2 id="pin-station-title" class="card-title">Station Title</h2>
+        <p class="card-subtitle">Enter the 4-digit PIN printed on this board:</p>
+
+        <div class="pin-dots" id="pin-dots" aria-label="4-digit PIN display">
+          <span class="pin-box"></span>
+          <span class="pin-box"></span>
+          <span class="pin-box"></span>
+          <span class="pin-box"></span>
+        </div>
+
+        <p id="pin-error" class="pin-error" role="alert" hidden></p>
+
+        <div class="keypad" id="keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-action" data-key="clear">Clear</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-action" data-key="del">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: QUESTION & GUESSING SCREEN -->
+    <section id="screen-question" class="screen" aria-hidden="true">
+      <button id="btn-back-from-question" class="btn-back" type="button">← Back to Boards</button>
+
+      <div class="scrapbook-card tilt-right">
+        <span class="tape tape-tl"></span>
+        <span class="tape tape-tr"></span>
+        <span class="card-tag tag-green">Unlocked! 🔓</span>
+        <h2 id="q-station-title" class="card-title">Station Title</h2>
+        <p id="q-text" class="question-text"></p>
+
+        <div id="options-list" class="options-list">
+          <!-- Options injected by app.js in exact PRD order -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: CONGRATULATIONS & STAFF REDEMPTION SCREEN -->
+    <section id="screen-congrats" class="screen" aria-hidden="true">
+      <div class="stocks-banner">While stocks last</div>
+
+      <div class="scrapbook-card congrats-card">
+        <span class="tape tape-tl"></span>
+        <span class="tape tape-tr"></span>
+        <span class="tape tape-bl"></span>
+        <span class="tape tape-br"></span>
+
+        <div class="congrats-sticker-row" aria-hidden="true">
+          <span>🌟</span>
+          <span>🎉</span>
+          <span>🌿</span>
+        </div>
+
+        <h1 class="congrats-title">Congratulations!</h1>
+        <p class="congrats-sub">You solved all 4 Eco Explorer boards!</p>
+
+        <div class="polaroid-note">
+          <p class="counter-instruction">
+            Head back to the initial counter and show the staff this screen!
+          </p>
+        </div>
+
+        <div class="staff-zone">
+          <p class="staff-label">Staff Use Only — Press &amp; hold for 2 seconds:</p>
+          <button id="btn-redeem" class="btn-redeem" type="button">
+            <span id="redeem-fill" class="redeem-fill"></span>
+            <span id="redeem-text" class="redeem-text">Redeem</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HINT POP-UP MODAL -->
+  <div id="hint-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hint-heading" hidden>
+    <div class="modal-card">
+      <span class="tape tape-top"></span>
+      <div class="hint-icon" aria-hidden="true">🔍</div>
+      <h3 id="hint-heading" class="hint-title">Not quite! Here’s a hint:</h3>
+      <p id="hint-text" class="hint-body"></p>
+      <button id="btn-close-hint" class="btn-primary" type="button">Try Again</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
