@@ -46,18 +46,18 @@ const STATIONS = [
     hint: '“Social” refers to human connection and community building. How do community gardens improve community ties?',
   },
   {
-    id: 'climate-change',
-    title: 'Climate Change - A Global Problem',
-    pin: '9849',
-    question: 'How do human activities speed up climate change?',
+    id: 'superpowered-supertrees',
+    title: 'Superpowered Supertrees',
+    pin: '8756', 
+    question: 'The Supertrees are part of Gardens by the Bay’s sustainability efforts. How do the Supertrees help to power the Gardens sustainably?',
     options: [
-      'Human activities release more greenhouse gases than needed to keep Earth warm, causing more heat to be trapped in the atmosphere.',
-      'Human activities release greenhouse gases that damage the atmosphere, causing more heat from the sun to reach Earth.',
-      'Human activities release greenhouse gases that are flammable, causing more intense forest fires which generates more heat.',
-      'Human activities release greenhouse gases which form a layer over the Earth’s surface, preventing the cold temperatures in space from cooling Earth.',
+      'Turbines on the top of the Supertrees are turned when it is windy, converting kinetic energy into electricity.',
+      'Turbines on the top of the Supertrees are turned when there is heavy rain, converting kinetic energy into electricity.',
+      'Solar panels on the top of the Supertrees absorb solar energy which is converted into electricity.',
+      'The Supertrees absorb heat which is used to generate steam. The steam turns turbines in a room under the Supertrees.',
     ],
-    correctIndex: 0,
-    hint: 'Look at the panel again – What do greenhouse gases in the atmosphere cause?',
+    correctIndex: 2,
+    hint: 'The Supertrees light up beautifully every night. Where do you think that energy was collected during the day?',
   },
 ];
 
