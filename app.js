@@ -64,7 +64,7 @@ const STATIONS = [
     title: 'Superpowered Supertrees',
     pin: '8756',
     question:
-      'The Supertrees are part of Gardens by the Bay’s sustainability efforts. \nWhich of the following renewable energy sources are used by the Supertrees?',
+      'The Supertrees are part of Gardens by the Bay’s sustainability efforts. \nWhich of the following renewable energy sources is used by the Supertrees?',
     options: [
       'Wind',
       'Hydropower',
@@ -79,7 +79,7 @@ const STATIONS = [
     title: 'Food for Thought',
     pin: '1568',
     question:
-      'Many countries do not grow all the food that they need. In fact, some countries like Singapore buy most of their food from other countries. Should climate change worsen, food supplies around the world will be affected. \nHow does climate change affect food supplies?',
+      'Unlike countries that grow all the food that they need, Singapore buys most of her food from other countries. \nHow does climate change affect food supplies?',
     options: [
       'Crops do not grow well due to bad weather conditions. Farmers are unable to grow enough food',
       'More storms occur due to unpredictable weather patterns. Ships and airplanes face difficulties transporting food around the world',
